@@ -42,7 +42,15 @@ const Register = () => {
         "Registration error:",
         error.response?.data || error.message
       );
-      showToast.error("Registration failed. Please try again.");
+
+      if(error.response?.data?.errors?.length > 0){
+        console.log(error.response?.data?.errors[0])
+              showToast.error(error.response?.data?.errors[0]?.message);
+
+      }else{
+
+        showToast.error("Registration failed. Please try again.");
+      }
     }
   };
 
